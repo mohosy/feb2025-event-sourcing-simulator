@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Sourcing Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Event Sourcing Simulator</h1>
+    <p>Model account state from immutable events, snapshots, and deterministic replay.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>Command Console</h2>
+      <label>Command type
+        <select id="eventType">
+          <option value="credit">Credit Funds</option>
+          <option value="debit">Debit Funds</option>
+          <option value="freeze">Freeze Account</option>
+          <option value="unfreeze">Unfreeze Account</option>
+          <option value="fee">Charge Fee</option>
+        </select>
+      </label>
+      <label>Amount
+        <input id="amount" type="number" min="1" value="25" />
+      </label>
+      <label>Snapshot interval
+        <input id="snapshotEvery" type="range" min="2" max="15" value="5" />
+      </label>
+      <div class="actions">
+        <button id="append">Append Event</button>
+        <button id="replay">Replay From Start</button>
+        <button id="seed">Seed Random 12 Events</button>
+        <button id="reset">Reset Stream</button>
+      </div>
+      <article class="metrics">
+        <p>Balance: <strong id="balance">$0</strong></p>
+        <p>Status: <strong id="status">ACTIVE</strong></p>
+        <p>Version: <strong id="version">0</strong></p>
+        <p>Snapshots: <strong id="snapshots">0</strong></p>
+      </article>
+    </section>
+
+    <section class="panel stream">
+      <h2>Event Stream</h2>
+      <ul id="events"></ul>
+    </section>
+
+    <section class="panel timeline">
+      <h2>Replay Timeline</h2>
+      <canvas id="chart" width="820" height="280"></canvas>
+      <p id="explain"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
